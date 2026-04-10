@@ -1,0 +1,908 @@
+/* Подключаем все, хз какой понадобиться */
+@font-face {
+  font-family: 'IBM Plex Mono';
+  src: url('fonts/IBMPlexMono-Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IBM Plex Mono';
+  src: url('fonts/IBMPlexMono-BoldItalic.ttf') format('truetype');
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IBM Plex Mono';
+  src: url('fonts/IBMPlexMono-ExtraLight.ttf') format('truetype');
+  font-weight: 200;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IBM Plex Mono';
+  src: url('fonts/IBMPlexMono-ExtraLightItalic.ttf') format('truetype');
+  font-weight: 200;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IBM Plex Mono';
+  src: url('fonts/IBMPlexMono-Italic.ttf') format('truetype');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IBM Plex Mono';
+  src: url('fonts/IBMPlexMono-Light.ttf') format('truetype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IBM Plex Mono';
+  src: url('fonts/IBMPlexMono-LightItalic.ttf') format('truetype');
+  font-weight: 300;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IBM Plex Mono';
+  src: url('fonts/IBMPlexMono-Medium.ttf') format('truetype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IBM Plex Mono';
+  src: url('fonts/IBMPlexMono-MediumItalic.ttf') format('truetype');
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IBM Plex Mono';
+  src: url('fonts/IBMPlexMono-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IBM Plex Mono';
+  src: url('fonts/IBMPlexMono-SemiBold.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IBM Plex Mono';
+  src: url('fonts/IBMPlexMono-SemiBoldItalic.ttf') format('truetype');
+  font-weight: 600;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IBM Plex Mono';
+  src: url('fonts/IBMPlexMono-Thin.ttf') format('truetype');
+  font-weight: 100;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'IBM Plex Mono';
+  src: url('fonts/IBMPlexMono-ThinItalic.ttf') format('truetype');
+  font-weight: 100;
+  font-style: italic;
+  font-display: swap;
+}
+
+/* Этот тож сук пригодится */
+@font-face {
+  font-family: 'Orbitron';
+  src: url('fonts/Orbitron.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  /* Базовые дизайн-токены, общие для всего интерфейса. */
+  --bg: #04101a;
+  --bg-deep: #02070d;
+  --panel: rgba(8, 20, 31, 0.82);
+  --panel-strong: rgba(8, 23, 35, 0.96);
+  --panel-soft: rgba(9, 29, 44, 0.75);
+  --line: rgba(126, 247, 255, 0.18);
+  --line-strong: rgba(126, 247, 255, 0.32);
+  --text: #edf7ff;
+  --muted: #8eaabc;
+  --cyan: #7ef7ff;
+  --teal: #37d4c6;
+  --amber: #ffbf69;
+  --rose: #ff7c90;
+  --lime: #75f79d;
+  --shadow: 0 24px 80px rgba(0, 0, 0, 0.46);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  /* Ахуенные градиенты делают фон выразительным без использования картинок */
+  margin: 0;
+  min-height: 100vh;
+  font-family: "IBM Plex Mono", monospace;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top left, rgba(30, 119, 139, 0.4), transparent 28%),
+    radial-gradient(circle at 90% 20%, rgba(255, 124, 144, 0.2), transparent 18%),
+    radial-gradient(circle at 50% 100%, rgba(255, 191, 105, 0.08), transparent 25%),
+    linear-gradient(180deg, #06111a 0%, #02070d 100%);
+  overflow-x: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.noise,
+.grid {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+.noise {
+  opacity: 0.08;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 4px 4px;
+  mix-blend-mode: soft-light;
+}
+
+.grid {
+  background-image:
+    linear-gradient(rgba(126, 247, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(126, 247, 255, 0.08) 1px, transparent 1px);
+  background-size: 52px 52px;
+  mask-image: linear-gradient(180deg, rgba(0, 0, 0, 0.85), transparent);
+}
+
+.hero,
+.layout {
+  position: relative;
+  z-index: 1;
+}
+
+.hero {
+  /* Главный экран использует две колонки, для мобилок гуд. */
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 36px;
+  align-items: center;
+  padding: 42px clamp(18px, 4vw, 56px) 20px;
+}
+
+.hero__copy,
+.sidebar-card,
+.story-panel,
+.challenge-panel,
+.intel-card,
+.modal__dialog {
+  border: 1px solid var(--line);
+  border-radius: 28px;
+  background: linear-gradient(180deg, rgba(8, 24, 36, 0.92), rgba(4, 11, 18, 0.82));
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.hero__copy {
+  padding: 34px;
+}
+
+.eyebrow {
+  margin: 0 0 10px;
+  color: var(--teal);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-size: 0.74rem;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: "Orbitron", sans-serif;
+  line-height: 1.06;
+}
+
+h1 {
+  max-width: 12ch;
+  font-size: clamp(2.4rem, 5vw, 5.2rem);
+}
+
+.hero__lead,
+.story-panel__lead,
+.task-story,
+.modal__dialog p,
+.intel-card p {
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.hero__actions,
+.hero__stats,
+.progress-box__labels,
+.challenge-panel__head,
+.challenge-panel__status,
+.challenge-panel__actions,
+.story-panel,
+.stat-grid,
+.task-list,
+.act-list,
+.story-panel__chips,
+.option-grid,
+.toggle-grid,
+.order-pool,
+.order-answer,
+.multi-grid,
+.intel-panel {
+  display: flex;
+}
+
+.hero__actions {
+  gap: 12px;
+  margin-top: 28px;
+  flex-wrap: wrap;
+}
+
+.button {
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 14px 22px;
+  color: var(--text);
+  cursor: pointer;
+  transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+}
+
+.button:hover {
+  transform: translateY(-2px);
+}
+
+.button--primary {
+  color: #05222c;
+  background: linear-gradient(135deg, var(--cyan), var(--teal));
+  box-shadow: 0 18px 40px rgba(55, 212, 198, 0.26);
+}
+
+.button--ghost {
+  border-color: var(--line);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.hero__stats {
+  gap: 14px;
+  margin-top: 26px;
+  flex-wrap: wrap;
+}
+
+.hero-stat,
+.stat-tile,
+.act-card,
+.task-chip,
+.status-pill,
+.chip,
+.result-box,
+.option-button,
+.toggle-button,
+.order-item,
+.answer-slot,
+.input-shell {
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.hero-stat {
+  min-width: 150px;
+  padding: 12px 14px;
+}
+
+.hero-stat span,
+.stat-tile span,
+.act-card small,
+.task-chip small,
+.status-pill {
+  color: var(--muted);
+}
+
+.hero__art {
+  justify-self: center;
+  animation: drift 5s ease-in-out infinite;
+}
+
+.hero__image {
+  width: min(560px, 100%);
+  filter: drop-shadow(0 20px 44px rgba(18, 174, 212, 0.28));
+}
+
+.layout {
+  /* Основной desktop-каркас: фиксированная колонка навигации и гибкая область контента. */
+  align-items: start;
+  gap: 22px;
+  padding: 0 clamp(18px, 4vw, 56px) 32px;
+  grid-template-columns: minmax(360px, 400px) minmax(0, 1fr);
+  display: grid;
+}
+
+.sidebar {
+  /* Липкая левая колонка удерживает прогресс и навигацию в зоне видимости во время длинной сессии. */
+  width: 100%;
+  display: grid;
+  gap: 14px;
+  position: sticky;
+  top: 16px;
+  max-height: calc(100vh - 24px);
+  overflow: hidden;
+}
+
+.sidebar-card,
+.challenge-panel,
+.story-panel,
+.intel-card {
+  padding: 16px;
+}
+
+.progress-box {
+  margin-top: 14px;
+}
+
+.progress-bar {
+  height: 12px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.progress-bar__fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--amber), var(--cyan));
+  transition: width 260ms ease;
+}
+
+.progress-box__labels {
+  justify-content: space-between;
+  margin-top: 10px;
+  font-size: 0.85rem;
+}
+
+.stat-grid {
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+
+.stat-tile {
+  width: calc(50% - 5px);
+  padding: 12px;
+}
+
+.act-list,
+.task-list {
+  /* Внутренняя прокрутка оставлена только у списков, чтобы не перегружать общий скролл страницы. */
+  flex-direction: column;
+  gap: 10px;
+  max-height: 232px;
+  overflow: auto;
+  padding-right: 4px;
+}
+
+.act-card,
+.task-chip {
+  display: grid;
+  gap: 6px;
+  min-height: 64px;
+  padding: 12px;
+  cursor: pointer;
+  transition: border-color 180ms ease, transform 180ms ease, background 180ms ease;
+  text-align: left;
+  animation: fadeSlide 340ms ease both;
+}
+
+.act-card:hover,
+.task-chip:hover,
+.option-button:hover,
+.toggle-button:hover,
+.order-item:hover {
+  border-color: var(--line-strong);
+  transform: translateY(-2px);
+}
+
+.act-card.is-active,
+.task-chip.is-active {
+  border-color: rgba(126, 247, 255, 0.48);
+  background: rgba(126, 247, 255, 0.1);
+  box-shadow: 0 0 0 1px rgba(126, 247, 255, 0.22), 0 12px 28px rgba(19, 150, 172, 0.14);
+  animation: activePulse 1.8s ease-in-out infinite;
+}
+
+.act-card.is-locked,
+.task-chip.is-locked {
+  opacity: 0.4;
+  cursor: not-allowed;
+  background: rgba(0, 0, 0, 0.25);
+  border-style: dashed;
+}
+
+.act-card.is-locked::before,
+.task-chip.is-locked::before {
+  content: "🔒";
+  position: absolute;
+  top: 6px;
+  right: 10px;
+  font-size: 0.8rem;
+  filter: grayscale(1);
+}
+
+.act-card.is-complete,
+.task-chip.is-complete {
+  border-color: rgba(117, 247, 157, 0.55);
+  background: rgba(117, 247, 157, 0.08);
+}
+
+.act-card.is-complete::before,
+.task-chip.is-complete::before {
+  content: "✔";
+  position: absolute;
+  top: 6px;
+  right: 10px;
+  color: var(--lime);
+  font-size: 0.85rem;
+}
+
+.act-card,
+.task-chip {
+  position: relative;
+}
+
+.workspace {
+  min-width: 0;
+  display: grid;
+  gap: 20px;
+}
+
+.act-card strong,
+.task-chip strong,
+.stat-tile strong,
+.hero-stat strong {
+  color: var(--text);
+}
+
+.act-card small,
+.task-chip small {
+  color: #c8def0;
+  line-height: 1.5;
+}
+
+.story-panel {
+  justify-content: space-between;
+  gap: 26px;
+  align-items: center;
+  animation: panelFloat 700ms ease both;
+}
+
+.story-panel__copy {
+  min-width: 0;
+}
+
+.story-panel__art {
+  width: min(300px, 36%);
+}
+
+.story-panel__chips {
+  gap: 10px;
+  margin-top: 18px;
+  flex-wrap: wrap;
+}
+
+.chip {
+  padding: 8px 12px;
+}
+
+.challenge-panel__head {
+  justify-content: space-between;
+  gap: 16px;
+  align-items: start;
+}
+
+.challenge-panel__status {
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.status-pill {
+  padding: 10px 14px;
+}
+
+.status-pill--ghost {
+  border-style: dashed;
+}
+
+.taskPrompt {
+  margin: 18px 0 0;
+  font-size: 1.02rem;
+  line-height: 1.75;
+}
+
+.task-code {
+  margin-top: 18px;
+  padding: 18px;
+  overflow-x: auto;
+  border-radius: 20px;
+  border: 1px solid var(--line);
+  background: rgba(1, 8, 14, 0.84);
+  color: #b7f9cf;
+}
+
+.challenge-panel__mount {
+  /* В этот контейнер script.js подставляет динамическую разметку текущего задания. */
+  margin-top: 20px;
+  animation: fadeSlide 320ms ease;
+}
+
+.input-shell {
+  padding: 16px;
+}
+
+.answer-input {
+  width: 100%;
+  padding: 14px 16px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  background: rgba(3, 11, 18, 0.9);
+  color: var(--text);
+}
+
+.option-grid,
+.toggle-grid,
+.multi-grid {
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.option-button,
+.toggle-button,
+.order-item {
+  padding: 14px 16px;
+  min-height: 58px;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.option-button.is-selected,
+.toggle-button.is-selected,
+.order-item.is-used,
+.answer-slot.filled {
+  border-color: rgba(126, 247, 255, 0.48);
+  background: rgba(126, 247, 255, 0.12);
+}
+
+.toggle-grid .toggle-button {
+  min-width: 180px;
+}
+
+.order-panel {
+  display: grid;
+  gap: 14px;
+}
+
+.order-pool,
+.order-answer {
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.answer-slot {
+  min-width: 150px;
+  min-height: 56px;
+  padding: 14px;
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+}
+
+.challenge-panel__actions {
+  gap: 12px;
+  margin-top: 22px;
+  flex-wrap: wrap;
+}
+
+.result-box {
+  margin-top: 18px;
+  padding: 18px;
+}
+
+.intel-card--accent {
+  background:
+    radial-gradient(circle at top right, rgba(255, 191, 105, 0.15), transparent 32%),
+    linear-gradient(180deg, rgba(8, 24, 36, 0.92), rgba(4, 11, 18, 0.82));
+}
+
+.sidebar-card h2,
+.intel-card h3,
+.challenge-panel h3,
+.story-panel h3 {
+  margin-bottom: 10px;
+}
+
+.sidebar::-webkit-scrollbar,
+.act-list::-webkit-scrollbar,
+.task-list::-webkit-scrollbar {
+  width: 10px;
+}
+
+.act-list::-webkit-scrollbar-thumb,
+.task-list::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(126, 247, 255, 0.2);
+}
+
+.feedback {
+  min-height: 24px;
+  margin: 0;
+  color: var(--muted);
+}
+
+.feedback.success {
+  color: var(--lime);
+}
+
+.feedback.error {
+  color: var(--rose);
+}
+
+.hint-box,
+.explanation-box {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  line-height: 1.8;
+}
+
+.intel-panel {
+  gap: 20px;
+}
+
+.intel-card {
+  flex: 1;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  display: none;
+  place-items: center;
+  padding: 18px;
+  background: rgba(1, 4, 8, 0.76);
+  z-index: 10;
+}
+
+.modal.is-open {
+  display: grid;
+}
+
+.modal__dialog {
+  position: relative;
+  max-width: 720px;
+  width: 100%;
+  padding: 28px;
+}
+
+.modal__dialog--wide {
+  max-width: 820px;
+  text-align: center;
+}
+
+.modal__close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.finish-art {
+  width: min(360px, 100%);
+  margin: 18px auto;
+}
+
+.site-footer {
+  position: relative;
+  z-index: 1;
+  padding: 0 18px 18px;
+  text-align: center;
+}
+
+.site-footer__meta {
+  margin: 6px 0;
+  color: var(--muted);
+  font-size: 0.92rem;
+  line-height: 1.6;
+}
+
+.site-footer__link {
+  color: rgba(237, 247, 255, 0.76);
+  text-decoration: none;
+  border-bottom: 1px solid rgba(126, 247, 255, 0.25);
+  transition: color 180ms ease, border-color 180ms ease;
+}
+
+.site-footer__link:hover {
+  color: var(--cyan);
+  border-color: rgba(126, 247, 255, 0.75);
+}
+
+.confetti {
+  position: fixed;
+  top: -12px;
+  width: 12px;
+  height: 20px;
+  opacity: 0.9;
+  animation: confettiFall 2400ms linear forwards;
+  z-index: 12;
+}
+
+@keyframes drift {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes fadeSlide {
+  /* Общая анимация появления для смены заданий и небольших карточек. */
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes panelFloat {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes activePulse {
+  /* Мягкая пульсация помогает выделить активный акт или миссию без перегрузки интерфейса. */
+  0%, 100% {
+    box-shadow: 0 0 0 1px rgba(126, 247, 255, 0.22), 0 12px 28px rgba(19, 150, 172, 0.14);
+  }
+  50% {
+    box-shadow: 0 0 0 1px rgba(126, 247, 255, 0.34), 0 16px 34px rgba(19, 150, 172, 0.22);
+  }
+}
+
+@keyframes confettiFall {
+  to {
+    transform: translateY(110vh) rotate(540deg);
+    opacity: 0;
+  }
+}
+
+@media (max-width: 1220px) {
+  /* Ниже desktop-ширины интерфейс переходит от dashboard-раскладки к вертикальному сценарию чтения. */
+  .layout,
+  .hero,
+  .story-panel,
+  .intel-panel {
+    flex-direction: column;
+    display: flex;
+  }
+
+  .hero {
+    display: grid;
+    grid-template-columns: 1fr;
+  }
+
+  .sidebar {
+    position: static;
+    width: 100%;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .story-panel__art {
+    width: min(320px, 100%);
+  }
+
+  .act-list,
+  .task-list {
+    max-height: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .hero,
+  .layout {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+
+  .hero__copy,
+  .sidebar-card,
+  .story-panel,
+  .challenge-panel,
+  .intel-card,
+  .modal__dialog {
+    padding: 18px;
+  }
+
+  .hero__actions,
+  .challenge-panel__actions {
+    flex-direction: column;
+  }
+
+  .stat-tile {
+    width: 100%;
+  }
+
+  .challenge-panel__head {
+    flex-direction: column;
+  }
+
+  .answer-slot,
+  .toggle-grid .toggle-button,
+  .option-button,
+  .order-item {
+    width: 100%;
+  }
+}

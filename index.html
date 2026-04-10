@@ -1,0 +1,225 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Операция 4.04: Академия веб-мастеров</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.ico">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script src="assets/js/task-data.js" defer></script>
+  <script src="assets/js/script.js" defer></script>
+</head>
+<body>
+  <!-- Декоративные фоновые слои. Они не участвуют в раскладке и отвечают только за атмосферу. -->
+  <div class="noise"></div>
+  <div class="grid"></div>
+
+  <!-- Главный экран: ввод в проект, стартовые действия и краткая информация о квесте. -->
+  <header class="hero">
+    <div class="hero__copy">
+      <p class="eyebrow">04 апреля • День веб-мастера • 100 миссий</p>
+      <h1>Операция 4.04: Академия веб-мастеров</h1>
+      <p class="hero__lead">
+        После критического сбоя цифровой мегаполис Нодоград разделился на пять нестабильных зон.
+        Чтобы вернуть городу связь, студенты-программисты должны пройти длинный квест из десятков
+        задач по HTML, CSS, JavaScript, сети, доступности и инженерной логике.
+      </p>
+
+      <div class="hero__actions">
+        <button class="button button--primary" id="startQuest">Продолжить миссию</button>
+        <button class="button button--ghost" id="openLore">Легенда мира</button>
+        <button class="button button--ghost" id="resetProgress">Сбросить прогресс</button>
+      </div>
+
+      <div class="hero__stats">
+        <div class="hero-stat">
+          <span>Категории:</span>
+          <strong>5 актов</strong>
+        </div>
+        <div class="hero-stat">
+          <span>Объем:</span>
+          <strong>100 заданий</strong>
+        </div>
+        <div class="hero-stat">
+          <span>Формат:</span>
+          <strong>Интерактивная игра</strong>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero__art">
+      <img src="assets/images/hero-academy.svg" alt="Академия веб-мастеров" class="hero__image">
+    </div>
+  </header>
+
+  <!-- Основной каркас приложения: слева навигация и статус, справа активное содержимое. -->
+  <main class="layout">
+    <aside class="sidebar">
+      <!-- Постоянная панель прогресса, общая для всей игровой сессии. -->
+      <section class="sidebar-card">
+        <p class="eyebrow">Статус операции</p>
+        <h2>Командная панель</h2>
+
+        <div class="progress-box">
+          <div class="progress-bar">
+            <div class="progress-bar__fill" id="globalProgressFill"></div>
+          </div>
+          <div class="progress-box__labels">
+            <span id="globalProgressText">0 / 100 заданий</span>
+            <span id="globalPercentText">0%</span>
+          </div>
+        </div>
+
+        <div class="stat-grid">
+          <div class="stat-tile">
+            <span>Очки</span>
+            <strong id="pointsValue">0</strong>
+          </div>
+          <div class="stat-tile">
+            <span>Серия</span>
+            <strong id="streakValue">0</strong>
+          </div>
+          <div class="stat-tile">
+            <span>Подсказки</span>
+            <strong id="hintsValue">0</strong>
+          </div>
+          <div class="stat-tile">
+            <span>Время</span>
+            <strong id="timeValue">00:00</strong>
+          </div>
+        </div>
+      </section>
+
+      <!-- Навигация по актам строится динамически из модели данных в script.js. -->
+      <section class="sidebar-card">
+        <p class="eyebrow">Акты миссии</p>
+        <div class="act-list" id="actList"></div>
+      </section>
+
+      <!-- Навигация по миссиям ограничена текущим выбранным актом. -->
+      <section class="sidebar-card">
+        <p class="eyebrow">Навигация</p>
+        <div class="task-list" id="taskList"></div>
+      </section>
+    </aside>
+
+    <section class="workspace">
+      <!-- Сюжетная панель отражает текущий активный акт и меняется вместе с навигацией. -->
+      <article class="story-panel">
+        <div class="story-panel__copy">
+          <p class="eyebrow" id="actEyebrow">Акт</p>
+          <h3 id="actTitle">Загрузка протокола</h3>
+          <p class="story-panel__lead" id="actSummary"></p>
+          <div class="story-panel__chips" id="actChips"></div>
+        </div>
+        <img src="assets/images/act-protocol.svg" alt="Иллюстрация акта" class="story-panel__art" id="actImage">
+      </article>
+
+      <!-- Панель задания — основная зона взаимодействия; содержимое монтируется сюда динамически. -->
+      <article class="challenge-panel">
+        <div class="challenge-panel__head">
+          <div>
+            <p class="eyebrow" id="taskMeta">Миссия</p>
+            <h3 id="taskTitle">Подготовка</h3>
+          </div>
+          <div class="challenge-panel__status">
+            <span class="status-pill" id="difficultyPill">Базовый</span>
+            <span class="status-pill status-pill--ghost" id="rewardPill">+0 очков</span>
+          </div>
+        </div>
+
+        <p class="task-story" id="taskStory"></p>
+        <p class="taskPrompt" id="taskPrompt"></p>
+        <pre class="task-code" id="taskCode" hidden></pre>
+
+        <div class="challenge-panel__mount" id="challengeMount"></div>
+
+        <div class="challenge-panel__actions">
+          <button class="button button--ghost" id="hintButton">Показать подсказку</button>
+          <button class="button button--primary" id="submitButton">Проверить</button>
+          <button class="button button--ghost" id="nextButton">Следующая миссия</button>
+        </div>
+
+        <div class="result-box">
+          <p class="feedback" id="feedbackText"></p>
+          <div class="hint-box" id="hintBox" hidden></div>
+          <div class="explanation-box" id="explanationBox" hidden></div>
+        </div>
+      </article>
+
+      <!-- Дополнительная информационная зона: лор, чередующиеся советы/мемы и заметки по акту. -->
+      <article class="intel-panel">
+        <div class="intel-card">
+          <p class="eyebrow">Зона</p>
+          <h3 id="zoneTitle">Архив протоколов</h3>
+          <p id="zoneLore"></p>
+        </div>
+        <div class="intel-card">
+          <p class="eyebrow" id="feedLabel">Совет</p>
+          <h3 id="feedTitle">Подсказка наставника</h3>
+          <p id="feedText"></p>
+        </div>
+        <div class="intel-card intel-card--accent">
+          <p class="eyebrow">Актовый гид</p>
+          <p id="mentorText"></p>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <!-- Модальное окно с общей легендой квеста и вводным контекстом для ведущего. -->
+  <div class="modal" id="loreModal" aria-hidden="true">
+    <div class="modal__dialog">
+      <button class="modal__close" id="closeLore" aria-label="Закрыть">×</button>
+      <p class="eyebrow">Легенда квеста</p>
+      <h3>Что случилось с Нодоградом?</h3>
+      <p>
+        Ровно в 04:04 в городском ядре возникла аномалия: страницы начали возвращать ошибки,
+        интерфейсы потеряли стиль, а сценарии перестали реагировать на действия пользователей.
+      </p>
+      <p>
+        Академия веб-мастеров активирует ученический корпус. Каждый акт символизирует важную часть
+        настоящей разработки: сеть и ссылки, HTML-архитектуру, CSS-системы, JavaScript-логику,
+        а затем выпускной рубеж с производительностью, доступностью и релизным мышлением.
+      </p>
+      <p>
+        Квест рассчитан на длинное прохождение: можно идти подряд, можно устраивать соревнование
+        между командами и сравнивать время, очки и точность.
+      </p>
+    </div>
+  </div>
+
+  <!-- Финальное модальное окно показывается после прохождения всех миссий. -->
+  <div class="modal" id="finishModal" aria-hidden="true">
+    <div class="modal__dialog modal__dialog--wide">
+      <p class="eyebrow">Миссия завершена</p>
+      <h3>Нодоград снова в сети</h3>
+      <img src="assets/images/act-finale.svg" alt="Финальный портал" class="finish-art">
+      <p id="finishSummary"></p>
+      <button class="button button--primary" id="celebrateButton">Запустить код-салют</button>
+    </div>
+  </div>
+
+  <!-- Небольшой блок с указанием автора проекта. -->
+  <footer class="site-footer">
+    <p class="site-footer__meta">© 2026</p>
+    <p class="site-footer__meta">
+      Авторы работы:
+      <a class="site-footer__link" href="https://github.com/Gud0nk" target="_blank" rel="noopener noreferrer">
+        Шкорлуханов Станислав Дмитриевич
+      </a>,
+      <a class="site-footer__link" href="https://github.com/IKirtechI" target="_blank" rel="noopener noreferrer">
+        Мамизеров Егор Николаевич
+      </a>
+    </p>
+    <p class="site-footer__meta">
+      Руководитель проекта:
+      <a class="site-footer__link" href="https://github.com/Alomon" target="_blank" rel="noopener noreferrer">
+        Уляхин Василий Алексеевич
+      </a>
+    </p>
+  </footer>
+
+</body>
+</html>
+
